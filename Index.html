@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 ಕನ್ನಡ ಮೆಗಾ ಕ್ವಿಜ್ & ಕ್ಯಾಶ್ ಗಿಫ್ಟ್!</title>
+<style>
+body{font-family:sans-serif;background:linear-gradient(135deg,#091e3a,#2f80ed);color:#fff;margin:0;padding:15px;text-align:center;min-height:100vh}
+.hdr{background:#ffd700;color:#091e3a;padding:12px;border-radius:12px;font-weight:bold;font-size:18px;margin-bottom:10px}
+.ad{min-height:55px;background:rgba(255,255,255,0.1);margin:10px auto;border-radius:8px;max-width:350px}
+.card{max-width:420px;margin:auto;background:rgba(0,0,0,0.55);padding:20px;border-radius:16px;border:2px solid #ffd700}
+.q-num{color:#00ffcc;font-size:14px;font-weight:bold;margin-bottom:8px}
+.q-txt{font-size:18px;font-weight:bold;margin-bottom:15px;line-height:1.4}
+.opt{display:block;width:100%;padding:12px;margin:8px 0;border:none;border-radius:10px;background:#fff;color:#091e3a;font-size:15px;font-weight:bold;cursor:pointer}
+.opt:active{background:#ffd700}
+.win-box{display:none}
+.gift-btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(45deg,#ff0055,#ff8c00);color:#fff;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer;border:2px solid #ffd700}
+.sh-btn{width:100%;padding:12px;border:none;border-radius:12px;background:#25D366;color:#fff;font-size:15px;font-weight:bold;margin-top:10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="hdr">🏆 2027 ಕನ್ನಡ ಮೆಗಾ ಕ್ವಿಜ್ ಚಾಲೆಂಜ್ 🏆</div>
+<div class="ad" id="ad-top"></div>
+
+<div class="card" id="quiz-box">
+<div class="q-num" id="qn">ಪ್ರಶ್ನೆ 1 / 5</div>
+<div class="q-txt" id="qt">ಕರ್ನಾಟಕದ ರಾಜ್ಯ ಪ್ರಾಣಿ ಯಾವುದು?</div>
+<div id="opts">
+<button type="button" class="opt" onclick="ans(0)">ಹುಲಿ</button>
+<button type="button" class="opt" onclick="ans(1)">ಆನೆ</button>
+<button type="button" class="opt" onclick="ans(0)">ಸಿಂಹ</button>
+</div>
+</div>
+
+<div class="card win-box" id="win-box">
+<h2 style="color:#ffd700">🎉 ಅಭಿನಂದನೆಗಳು! 🎉</h2>
+<p id="sc-txt" style="font-size:17px"></p>
+<p style="font-size:14px;color:#ddd">2027 ರ ಹೊಸ ವರ್ಷದ ವಿಶೇಷ ಕೊಡುಗೆಯಾಗಿ ನಿಮಗೆ ಉಚಿತ ₹100 ಕ್ಯಾಶ್‌ಬ್ಯಾಕ್ ಆಫರ್ ಸಿಕ್ಕಿದೆ!</p>
+<button type="button" class="gift-btn" onclick="claim()">🎁 ₹100 ಉಚಿತ ಕ್ಯಾಶ್‌ಬ್ಯಾಕ್ ಪಡೆಯಿರಿ</button>
+<button type="button" class="sh-btn" onclick="shr()">📲 ಸ್ನೇಹಿತರಿಗೆ ಚಾಲೆಂಜ್ ಕಳುಹಿಸಿ</button>
+</div>
+
+<script>
+var qs=[
+{q:'ಕರ್ನಾಟಕದ ರಾಜ್ಯ ಪ್ರಾಣಿ ಯಾವುದು?',o:['ಹುಲಿ','ಆನೆ','ಚಿರತೆ'],a:1},
+{q:'RCB ತಂಡದ ಜೆರ್ಸಿ ನಂಬರ್ 18 ಯಾರದ್ದು?',o:['ಎಬಿ ಡಿವಿಲಿಯರ್ಸ್','ವಿರಾಟ್ ಕೊಹ್ಲಿ','ಕ್ರಿಸ್ ಗೇಲ್'],a:1},
+{q:'ಕರ್ನಾಟಕದ ಅತಿ ದೊಡ್ಡ ಜಿಲ್ಲೆ ಯಾವುದು?',o:['ಬೆಳಗಾವಿ','ಬಳ್ಳಾರಿ','ಬೆಂಗಳೂರು'],a:0},
+{q:'"ಕೆಜಿಎಫ್ (KGF)" ಚಿತ್ರದ ನಾಯಕ ನಟ ಯಾರು?',o:['ಸುದೀಪ್','ಯಶ್','ದರ್ಶನ್'],a:1},
+{q:'2027 ರ ಹೊಸ ವರ್ಷ ಯಾವ ವಾರ ಬರುತ್ತದೆ?',o:['ಗುರುವಾರ','ಶುಕ್ರವಾರ','ಶನಿವಾರ'],a:1}
+];
+var idx=0,sc=0;
+function load(){
+document.getElementById('qn').innerText='ಪ್ರಶ್ನೆ '+(idx+1)+' / 5';
+document.getElementById('qt').innerText=qs[idx].q;
+var h=document.getElementById('opts');
+h.innerHTML='';
+for(var i=0;i<3;i++){
+var b=document.createElement('button');
+b.type='button';b.className='opt';b.innerText=qs[idx].o[i];
+b.setAttribute('onclick','ans('+i+')');
+h.appendChild(b);
+}
+}
+function ans(i){
+if(i===qs[idx].a)sc++;
+idx++;
+if(idx<qs.length){load();}
+else{
+document.getElementById('quiz-box').style.display='none';
+document.getElementById('win-box').style.display='block';
+document.getElementById('sc-txt').innerText='ನಿಮ್ಮ ಸ್ಕೋರ್: '+sc+' / 5';
+}
+}
+function claim(){
+window.open('https://phon.pe');
+}
+function shr(){
+var t='🏆 2027 ಕನ್ನಡ ಮೆಗಾ ಕ್ವಿಜ್‌ನಲ್ಲಿ ನಾನು '+sc+'/5 ಸ್ಕೋರ್ ಮಾಡಿದ್ದೇನೆ! ನೀವೂ ಆಡಿ ₹100 ಉಚಿತ ಕ್ಯಾಶ್‌ಬ್ಯಾಕ್ ಗೆಲ್ಲಿರಿ 👇\nhttps://github.io';
+if(navigator.share){navigator.share({text:t});}else{window.location.href='https://wa.me;}
+}
+</script>
+</body>
+</html>
